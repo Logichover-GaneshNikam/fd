@@ -139,12 +139,114 @@ if(p===null){var q=w<300?10:7.5;return 'The older USP weight-variation table app
 return 'Allowed deviation = <b>±'+p+'%</b> → '+f(w*(1-p/100),1)+' – '+f(w*(1+p/100),1)+' mg; no unit outside ±'+(2*p)+'% ('+f(w*(1-2*p/100),1)+' – '+f(w*(1+2*p/100),1)+' mg).<br>Rule: of 20 units, not more than 2 outside ±'+p+'% and none outside ±'+(2*p)+'%.<br><i>Reading:</i> current USP <905> uses content uniformity (acceptance value, AV ≤ 15) by weight variation or by assay of 10 units – the old ±% table is for reference only; check current monographs. In-house IPC limits are usually tighter (e.g., ±3–5%).'},
 fx:'Limits = average weight × (1 ± %/100).',ex:'250 mg tablet (IP) → ±5% → 237.5–262.5 mg.',
 ref:'Indian Pharmacopoeia – Uniformity of Weight (general chapter; check current IP edition for number); Ph. Eur. 2.9.5 Uniformity of mass of single-dose preparations; USP <905> Uniformity of Dosage Units.'};
+/* Plain-language input help and "What this means" for every calculator */
+var HELP={
+salt:{inp:[
+['Label claim (mg of base per unit)','mg','The strength printed on the label, written as the active part (base or acid). Check the product label or the specification.','Any strength, e.g. 5–500 mg','100'],
+['MW of salt form','g/mol (no unit needed)','Molecular weight of the API as supplied, including salt and water of hydration. Find it on the API CoA, monograph or vendor specification.','Depends on the molecule','589.7'],
+['MW of free base/acid','g/mol','Molecular weight of the active part only (the moiety named on the label). Find it in the monograph or PubChem.','Depends on the molecule','493.6'],
+['Assay of API (%)','%','Purity of the API. Copy it from the API Certificate of Analysis (CoA).','Usually 98.0–102.0%','99.6'],
+['Assay basis','choice','Look at the CoA: does it say “dried basis”, “anhydrous basis” or “as-is”? Choose the matching option.','–','Dried/anhydrous basis'],
+['Water or LOD (%)','%','Water by Karl Fischer or loss on drying, from the CoA. Used only when the assay is on a dried/anhydrous basis.','Often 0.1–5%','0.4'],
+['Overage (%)','%','Extra API added to cover losses during manufacture. Use 0 unless an overage is justified in the dossier (ICH Q8).','Usually 0%','0'],
+['Batch size (units)','tablets or capsules','Number of units in the planned batch.','e.g. 10,000–1,000,000','100,000']],
+prof:'Quantity per unit = label claim × salt factor × 100/assay (× 100/(100 − water) when the assay is on dried basis) × (1 + overage). Document the salt factor and the CoA basis used in the BMR. Recalculate for every new API lot, because assay and water change.'},
+formula:{inp:[
+['Ingredients (name, value)','mg or %','Type one ingredient per line: name, comma, value. Take values from the development formula or BMR.','–','Drug, 120.43'],
+['Values are','choice','Choose “mg per unit” if your numbers are weights per tablet. Choose “% w/w” if they are percentages.','–','mg per unit'],
+['Target unit weight (mg)','mg','Weight of one core tablet or capsule fill. Needed only in % mode. Weigh 10–20 units and use the average.','e.g. 80–1200 mg','400'],
+['Batch size (units)','tablets or capsules','Number of units in the batch.','e.g. 10,000–1,000,000','100,000']],
+prof:'Batch quantity (kg) = mg per unit × batch size ÷ 1,000,000. Check that the total equals the target unit weight and that % w/w adds to 100. Compare each excipient mg per unit with the FDA IID maximum for the same route and dosage form (US).'},
+occupancy:{inp:[
+['Gross volume of bowl/bin/container (L)','L','Total (nameplate) volume of the RMG bowl, FBD bowl, bin or blender. Find it in the equipment manual or on the nameplate.','Lab 1–25 L; production 100–1200 L','600'],
+['Minimum working fill (%)','%','Lowest fill at which the machine mixes or granulates properly. Check the OEM manual.','Often about 30%','30'],
+['Maximum working fill (%)','%','Highest fill that still mixes well. Check the OEM manual.','Often about 60–70%','70'],
+['Bulk density (g/mL)','g/mL','Pour the blend or granules into a measuring cylinder without tapping and divide mass by volume (USP <616>).','Often 0.3–0.8 g/mL','0.5'],
+['Tablets in batch','tablets','Number of tablets planned.','–','300,000'],
+['Press stations','number','Number of punch stations on the press turret. See the press manual.','e.g. 8 (lab) to 75','45'],
+['Turret speed (RPM)','RPM','Turret speed from the press HMI/display.','Often 20–60 RPM','30'],
+['Rotary output','choice','Single-sided presses make one tablet per station per turn; double-sided make two.','–','Single-sided'],
+['Press efficiency (%)','%','Share of time the press really runs, allowing for set-up, checks and stops.','Often 70–90%','80']],
+prof:'Batch mass = volume × fill % × bulk density. Keep the fill within the OEM working range so mixing and granulation behave like the trials. Press output = stations × RPM × sides × 60 × efficiency; use it for occupancy planning and tech-transfer timelines.'},
+tipspeed:{inp:[
+['Small-scale impeller diameter (m)','m','Distance from one impeller blade tip to the opposite tip. Take it from the machine drawing or manual, or measure with a tape or scale. Convert cm to m (30 cm = 0.30 m).','Lab about 0.15–0.40 m','0.30'],
+['Small-scale impeller speed (RPM)','RPM','Impeller speed used in the lab batch. Read it on the machine HMI/display or batch record.','Often 100–400 RPM at lab scale','250'],
+['Large-scale impeller diameter (m)','m','Impeller diameter of the production RMG, from its drawing or manual.','Production about 0.6–1.5 m','1.0'],
+['Large-scale available speed (RPM, optional)','RPM','A fixed speed the production RMG offers (slow or fast), from the HMI. Enter 0 to skip.','Often 50–200 RPM','0']],
+prof:'High-shear granulators commonly run at tip speeds of about 3–12 m/s (industry experience; confirm with your lab data and OEM). Constant tip speed keeps the shear at the blade tip similar; constant Froude keeps the powder-bed flow pattern similar. If the chosen speed gives a higher tip speed than the lab, expect denser granules, harder tablets and possibly slower dissolution: shorten wet massing or reduce liquid. If it is much lower, expect fines and poor flow: longer massing or more liquid may help. Confirm the end point by power/torque curve, granule PSD, bulk density, LOD and tablet dissolution.'},
+dwell:{inp:[
+['Pitch circle diameter (mm)','mm','Diameter of the circle through the centres of the punches on the turret. Find it on the press data sheet.','Often 250–600 mm','410'],
+['Turret speed (RPM)','RPM','Turret speed from the press HMI/display or batch record.','Often 20–60 RPM','30'],
+['Punch head flat length (mm)','mm','Length of the flat part on top of the punch head that touches the compression roller. Take it from the tooling supplier drawing (TSM or EU standard).','Often about 5–13 mm','9.5'],
+['Stations','number','Number of punch stations. See the press manual.','8–75','45'],
+['Second press PCD (mm, optional)','mm','PCD of the other press, for transfer or scale-up. Enter 0 to skip.','–','0']],
+prof:'Dwell time is usually a few to a few tens of milliseconds (about 5–30 ms), depending on press and speed. If dwell time at production speed is much shorter than in R&D (for example below about 50–60% of it) and capping appears, lower the turret speed, increase pre-compression, use extended-dwell tooling, or add a more plastic filler such as MCC or more binder. Compaction-simulator studies show how sensitive the formulation is to speed.'},
+coating:{inp:[
+['Pan brim volume (L)','L','Volume of the pan up to the brim (where tablets would spill). From the OEM manual.','Pilot about 5–30 L; production 100–600 L','150'],
+['Fill (% of brim volume)','%','How full the pan is, as % of brim volume. Check OEM recommendation.','Often about 60–90%','85'],
+['Core bulk density (g/mL)','g/mL','Fill a measuring cylinder of known volume with cores and divide mass by volume.','Often 0.6–0.9 g/mL','0.75'],
+['Target weight gain (%)','%','Planned coating weight gain. IR film coats are usually 2–4%.','2–4% IR; 6–12% enteric','3'],
+['Solids in suspension (% w/w)','%','Solid content of the coating suspension, from the coating supplier.','Often 10–20%','12'],
+['Coating efficiency (%)','%','Share of sprayed solids that stays on the tablets. Estimate from past batches.','Often 85–95%','90'],
+['Lab/pilot spray rate (g/min)','g/min','Total spray rate in the lab batch, from the batch record or pump setting.','–','40'],
+['Lab/pilot pan load (kg)','kg','Core load in the lab pan.','–','10'],
+['Guns at small scale','number','Number of spray guns used at small scale.','1–2','1'],
+['Guns at large scale','number','Number of spray guns in the production pan.','2–6','4']],
+prof:'Keep spray rate per gun, droplet size, gun-to-bed distance and exhaust/bed temperature similar across scales. Scale total spray rate mainly by the number of guns. If the per-gun rate is much higher than in the lab, expect over-wetting: sticking, twinning, logo bridging. If it is too low, expect spray drying and rough “orange peel” coating. Under-loading makes tablets slide instead of tumble, giving uneven coating.'},
+blender:{inp:[
+['Blender gross volume (L)','L','Nameplate volume of the bin, V-blender or double cone.','–','1000'],
+['Fill (% of gross volume)','%','Volume of powder ÷ gross volume × 100.','Commonly about 30–70%','50'],
+['Blend bulk density (g/mL)','g/mL','Measure by USP <616> (poured bulk density).','Often 0.3–0.8 g/mL','0.55'],
+['Small blender diameter (m)','m','Characteristic diameter of the lab blender vessel, from the drawing or measured.','–','0.4'],
+['Small blender speed (RPM)','RPM','Lab blender speed from the HMI or batch record.','Often 10–25 RPM','20'],
+['Small blend time (min)','min','Lab blending time from the batch record.','Often 5–20 min','10'],
+['Large blender diameter (m)','m','Diameter of the production blender, from the drawing.','–','1.2']],
+prof:'Keep fill % and total revolutions the same; Froude scaling (N₂ = N₁√(D₁/D₂)) keeps the flow pattern similar. Confirm with blend uniformity (commonly RSD ≤5% by stratified sampling; check current guidance/SOP) and content uniformity. More revolutions of lubrication can lower hardness and slow dissolution, so control lubricant blending by revolutions.'},
+shelflife:{inp:[
+['Time points (months)','months','Stability pull times, separated by commas. From the stability protocol.','0, 3, 6, 9, 12, 18, 24, 36','0,3,6,9,12,18'],
+['Results (% assay or % impurity)','%','Result at each time point, in the same order. From stability reports.','–','100.2,99.6,99.1,98.9,98.2,97.5'],
+['Attribute','choice','Choose decreasing for assay, increasing for an impurity, or two-sided if it can move either way.','–','Decreasing'],
+['Specification limit','%','The shelf-life limit for that attribute.','e.g. 95% assay or 0.2% impurity','95'],
+['Long-term data available, X (months)','months','How many months of long-term data you have (X in ICH Q1E).','–','18'],
+['Q1E extrapolation case','choice','Pick the branch of the ICH Q1E Appendix A decision tree that matches your accelerated and intermediate results.','A–F','A']],
+prof:'ICH Q1E uses the 95% confidence bound of the regression line. Extrapolation beyond long-term data is limited by the Q1E Appendix A decision tree (for example up to X + 12 months or 2X, whichever is shorter, in favourable cases; no extrapolation when significant change occurs early at accelerated or at intermediate). The proposed shelf life must be supported by real-time data after filing.'},
+q3b:{inp:[
+['Maximum daily dose (mg/day)','mg/day','Highest daily dose on the label, as the active moiety. Multiply strength by the maximum number of units per day.','–','400']],
+prof:'For a maximum daily dose ≤1 g: reporting 0.1%, identification 0.2% (or 1 mg/day intake, whichever is lower). For >1 g: reporting 0.05%, identification 0.1%. Qualification: 1.0% or 50 µg TDI (≤10 mg dose), 0.5% or 200 µg (10–100 mg), 0.2% or 3 mg (100 mg–2 g), 0.15% (>2 g), whichever is lower. Check ICH Q3B(R2) for the exact table.'},
+impurity:{inp:[
+['Method','choice','Choose external standard (with RRF) or area normalisation.','–','External standard'],
+['Impurity peak area','area units','Area of the impurity peak in the sample chromatogram.','–','1520'],
+['Total area of all peaks','area units','Sum of all integrated peaks in area-% method.','–','985,000'],
+['Mean standard peak area','area units','Average API peak area in the standard injections.','–','5100'],
+['Standard concentration (µg/mL)','µg/mL','Concentration of the API standard, as active moiety.','Often 0.5–1% of sample concentration','1.0'],
+['Standard potency (%)','%','Potency of the reference standard from its certificate.','–','99.5'],
+['Sample concentration (µg/mL)','µg/mL','Nominal API concentration in the sample solution.','–','1000'],
+['RRF of impurity','ratio','Impurity response ÷ API response at the same concentration, from validation. Use 1.0 if not established.','Often 0.5–2','1.0'],
+['Specification limit (%)','%','Limit for this impurity.','–','0.2']],
+prof:'External standard: impurity % = (A_imp/A_std) × (C_std/C_spl) × (P/100) × (1/RRF) × 100. Apply the reporting threshold for rounding and reporting. Investigate results above the limit as OOS.'},
+f2:{inp:[
+['Reference mean % dissolved','%','Mean % dissolved of the reference at each time point, separated by commas. Use at least 12 units.','–','18,42,65,82,91'],
+['Test mean % dissolved','%','Mean % dissolved of the test, at the same time points.','–','15,38,60,80,90'],
+['%CV early point / later points OK?','choice','Check variability: CV ≤20% at early points (≤15 min) and ≤10% later.','–','Yes']],
+prof:'f2 is valid only if the conditions are met: ≥12 units each, same conditions, ≥3 time points (excluding zero), only one point after 85% dissolved for both products, and acceptable CV. If both products release ≥85% in 15 min, they are similar without f2. f2 of 50–60 is borderline; aim for ≥60 in development. If variability is high, use bootstrap f2.'},
+capsule:{inp:[
+['Capsule size','choice','Pick a capsule size. Body volumes are approximate; confirm with your capsule supplier data sheet.','Sizes 000 to 5','Size 0'],
+['Tapped density of fill (g/mL)','g/mL','Tapped density of the blend (USP <616>), or plug density for a dosator machine.','Often 0.4–0.9 g/mL','0.6'],
+['Target fill weight (mg)','mg','Weight of blend per capsule.','–','350']],
+prof:'Approximate fill capacity = body volume × tapped density. Leave a margin, because density varies between lots. Capsules larger than size 00 are generally discouraged by FDA size guidance unless the RLD is larger.'},
+wtvar:{inp:[
+['Average weight (mg)','mg','Average weight of 20 units.','–','250'],
+['Dosage form','choice','Tablet or capsule.','–','Tablet'],
+['Pharmacopoeia','choice','Choose IP / Ph. Eur. 2.9.5, or the older USP tablet table.','–','IP / Ph. Eur.']],
+prof:'IP/Ph. Eur. 2.9.5: tablets >250 mg ±5% (not more than 2 of 20 outside, none beyond ±10%); 80–250 mg ±7.5%; <80 mg ±10%. Capsules <300 mg ±10%, ≥300 mg ±7.5%. The current USP uses uniformity of dosage units <905> instead of weight variation for release.'}
+};
 
 /* engine + search + UI */
 function renderCalc(el){var id=el.getAttribute('data-calc'),c=C[id];if(!c)return;var h='<h4>🧮 '+c.t+'</h4><p class="how"><b>How to use:</b> '+c.how+'</p><div class="grid">';
 c.i.forEach(function(p){var key=p[0],lab=p[1],val=p[2],tip=p[3]||'',ty=p[4];h+='<div><label for="'+id+'_'+key+'" title="'+tip+'">'+lab+(tip?' ⓘ':'')+'</label>';
 if(ty=='ta'){h+='<textarea id="'+id+'_'+key+'" title="'+tip+'">'+val+'</textarea>'}else if(typeof val=='string'&&val.indexOf('|')>0){var o=val.split('|');h+='<select id="'+id+'_'+key+'" title="'+tip+'">';for(var k=0;k<o.length;k+=2)h+='<option value="'+o[k]+'">'+o[k+1]+'</option>';h+='</select>'}else{h+='<input id="'+id+'_'+key+'" value="'+val+'" title="'+tip+'" '+(typeof val=='number'?'inputmode="decimal"':'')+'>'}h+='</div>'});
-h+='</div><div class="out" id="'+id+'_out"></div><details><summary>Formula, worked example & reference</summary><p><b>Formula:</b> '+c.fx+'</p><p><b>Worked example:</b> '+c.ex+'</p><p class="ref"><b>Reference:</b> '+c.ref+'</p></details>';
+h+='</div>';var H=(typeof HELP!=='undefined')?HELP[id]:null;if(H){h+='<div class="inhelp"><p class="inhelp-t"><b>What to enter in each box</b></p><div class="scrollx"><table><thead><tr><th>Input</th><th>Unit</th><th>What to enter, and where to find or measure it</th><th>Typical range</th><th>Example</th></tr></thead><tbody>'+H.inp.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td></tr>'}).join('')+'</tbody></table></div></div>'}
+h+='<div class="out" id="'+id+'_out"></div>';if(H){h+='<div class="means"><p class="means-t"><b>What this means</b></p><p><b>Interpretation:</b> '+H.prof+'</p></div>'}h+='<details><summary>Formula, worked example & reference</summary><p><b>Formula:</b> '+c.fx+'</p><p><b>Worked example:</b> '+c.ex+'</p><p class="ref"><b>Reference:</b> '+c.ref+'</p></details>';
 if(id=='f2')h+='<p class="toolnote">Need full profile comparison (bootstrap, MSD, graphs)? <a href="https://logichover-ganeshnikam.github.io/dissolution/" target="_blank" rel="noopener">Open the Dissolution Comparison Tool →</a></p>';el.innerHTML=h;function run(){var v={};c.i.forEach(function(p){var e=document.getElementById(id+'_'+p[0]);var s=e.value;v[p[0]]=(e.tagName=='INPUT'&&typeof p[2]=='number')?parseFloat(s):s;if(e.tagName=='INPUT'&&typeof p[2]=='string'&&!isNaN(parseFloat(s))&&s.indexOf(',')<0)v[p[0]]=parseFloat(s)});try{document.getElementById(id+'_out').innerHTML=c.fn(v)}catch(e){document.getElementById(id+'_out').textContent='Check inputs: '+e.message}}
 el.addEventListener('input',run);el.addEventListener('change',run);run()}
 function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
