@@ -116,3 +116,71 @@ h1 abbr[title],h2 abbr[title],h3 abbr[title]{text-decoration:none}
 .inhelp td:nth-child(4)::before{content:"Typical range: ";font-weight:600;color:var(--mu)}
 .inhelp td:nth-child(5)::before{content:"Example: ";font-weight:600;color:var(--mu)}
 }
+/* ================= Design & readability refresh (Dec 2026) – tokens in /workspace/lh-design-tokens.css ================= */
+:root{--ac:#0f5f59;--ac2:#eef7f5;--bg:#fff;--bg2:#f6f8f8;--tx:#1a1f24;--mu:#4b5563;--bd:#d9e0e3;--side:#f8fafa;--zebra:#f7f9f9;--hdr:#eef2f2}
+[data-theme=dark]{--ac:#6fd3c6;--ac2:#12302c;--bg:#14171a;--bg2:#1c2024;--tx:#e8eaec;--mu:#b3bcc3;--bd:#2e343a;--side:#171b1e;--zebra:#191d21;--hdr:#22282d;--ex:#16241f}
+html{-webkit-text-size-adjust:100%}
+body{font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;color:var(--tx)}
+main{max-width:940px;padding:22px 36px 64px}
+main:focus{outline:none}
+/* text measure and rhythm */
+section.sec>p,section.sec>ul,section.sec>ol,section.sec li,section.sec .summary p,section.sec .summary li,section.sec .example p,section.sec .example li,section.sec .note p,section.sec .note li,section.sec blockquote{max-width:68ch}
+p{margin:.7em 0}li{margin:.35em 0}
+section.sec{border-bottom:0;padding-bottom:8px}
+/* heading scale with more space above */
+h1{font-size:2em;line-height:1.22;margin:.3em 0 .6em;letter-spacing:-.012em;color:var(--tx)}
+h2{font-size:1.45em;line-height:1.3;margin:2.1em 0 .6em;padding-top:0;border-top:0;color:var(--tx);font-weight:700}
+h3{font-size:1.18em;line-height:1.35;margin:1.6em 0 .45em;color:var(--ac);font-weight:700}
+h4{font-size:1.05em;margin:1.3em 0 .4em}
+/* links and abbreviations: readable, less visual noise */
+a{color:var(--ac);text-underline-offset:2px}
+abbr[title]{text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--mu) 60%,transparent);text-underline-offset:3px}
+.abx{color:var(--mu);font-size:.94em}
+/* boxes: one consistent card style, fewer borders */
+.summary,.note,.example,.simple,.means,.toolnote{border:0;border-left:4px solid var(--ac);border-radius:0 8px 8px 0;background:var(--ac2);padding:10px 18px;margin:16px 0}
+.note{background:var(--bg2);border-left-color:#9fb3b1}
+.warn{border-left-color:#b26a00}
+.example{background:var(--ex,#f4faf9)}
+.summary>:first-child,.note>:first-child{margin-top:4px}
+.calc{border:1px solid var(--bd);border-radius:10px;padding:16px 20px;background:var(--bg);box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.calc h3.calct{margin:0 0 4px;font-size:1.15em;color:var(--ac)}
+.calc .how{font-size:.95em;color:var(--mu)}
+.calc label{font-size:.92em;color:var(--tx);font-weight:600;margin-bottom:3px}
+.calc input,.calc select,.calc textarea{min-height:44px;font-size:16px;padding:8px 10px;border:1px solid #8a959c;background:var(--bg);border-radius:8px}
+.calc .out{font-size:1em;background:var(--bg2);padding:12px 14px}
+.gl{border:0;border-top:1px solid var(--bd);border-radius:0;padding:2px 0 8px}
+.cards a{border-radius:10px;padding:12px 14px}
+/* tables: zebra rows, padding, sticky header */
+table{display:table;overflow:visible;font-size:.94em;line-height:1.5;border-collapse:separate;border-spacing:0}
+th,td{border:0;border-bottom:1px solid var(--bd);padding:9px 12px;vertical-align:top}
+th{background:var(--hdr);font-weight:700;position:sticky;top:0;z-index:1;text-align:left}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+.tw,.scrollx{overflow:auto;max-width:100%;margin:12px 0;border:1px solid var(--bd);border-radius:8px}
+.tw table,.scrollx table{margin:0}
+.tw th,.scrollx th{top:0}
+.summary .tw,.note .tw,.example .tw{background:var(--bg)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* sidebar: lighter, clear active state, 44px targets */
+nav.side{background:var(--side);font-size:15px;border-right:1px solid var(--bd)}
+nav.side summary{padding:10px 6px;min-height:44px;display:flex;align-items:center}
+nav.side a{padding:9px 10px 9px 14px;min-height:44px;display:flex;align-items:center;line-height:1.4;border-left:3px solid transparent}
+nav.side a:hover{background:var(--ac2)}
+nav.side a.on{background:var(--ac2);color:var(--ac);font-weight:700;border-left-color:var(--ac)}
+nav.side a.tool-link{border-left:3px solid transparent}
+nav.side a.tool-link .badge{opacity:1;font-size:11px}
+header.top .btn{min-width:44px;min-height:44px}
+#q{min-height:44px;font-size:16px}
+.btn{min-height:40px}
+footer{font-size:.9em;color:var(--mu)}
+figcaption,.ref,.tags{color:var(--mu)}
+/* focus visible everywhere (keyboard) */
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:4px}
+/* skip link: invisible until focused by keyboard */
+.skip{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--ac);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}
+.skip:focus{left:8px}
+@media(max-width:860px){main{padding:14px 16px 50px}}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.6em}h2{font-size:1.32em}h3{font-size:1.14em}th,td{padding:8px 9px}.calc{padding:12px 12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.skip,.tw{overflow:visible}th{position:static}}
+.authorline{font-size:.85em;color:var(--mu)}
+.aifoot{display:inline-block;margin-top:6px;font-size:.85em;color:var(--mu);line-height:1.5}
