@@ -102,3 +102,17 @@ h1 abbr[title],h2 abbr[title],h3 abbr[title]{text-decoration:none}
 .inhelp td:first-child{min-width:130px}
 .means{border-left:4px solid var(--ac);background:var(--ac2);border-radius:0 8px 8px 0;padding:6px 14px;margin:10px 0;font-size:.95em}
 .means-t{color:var(--ac);margin:4px 0}.means p{margin:.35em 0;max-width:75ch}
+/* ---- follow-up (Dec 2026): mobile input-help tables as stacked cards; footer links ---- */
+.morefd{display:inline-block;margin-top:4px}
+@media(max-width:640px){
+.inhelp .scrollx{overflow-x:visible}
+.inhelp table,.inhelp tbody,.inhelp tr,.inhelp td{display:block;width:auto;min-width:0!important}
+.inhelp thead{display:none}
+.inhelp tr{border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:6px;margin:0 0 8px;padding:6px 10px;background:var(--bg)}
+.inhelp td{border:0!important;padding:3px 0;white-space:normal;overflow-wrap:anywhere}
+.inhelp td:first-child{font-size:1.03em;color:var(--ac)}
+.inhelp td:nth-child(2)::before{content:"Unit: ";font-weight:600;color:var(--mu)}
+.inhelp td:nth-child(3)::before{content:"What to enter, and where to find or measure it: ";display:block;font-weight:600;color:var(--mu)}
+.inhelp td:nth-child(4)::before{content:"Typical range: ";font-weight:600;color:var(--mu)}
+.inhelp td:nth-child(5)::before{content:"Example: ";font-weight:600;color:var(--mu)}
+}
