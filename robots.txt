@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://logichover-ganeshnikam.github.io/osd-fd-guide/sitemap.xml
