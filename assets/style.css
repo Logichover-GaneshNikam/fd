@@ -117,7 +117,7 @@ h1 abbr[title],h2 abbr[title],h3 abbr[title]{text-decoration:none}
 .inhelp td:nth-child(5)::before{content:"Example: ";font-weight:600;color:var(--mu)}
 }
 /* ================= Design & readability refresh (Dec 2026) – tokens in /workspace/lh-design-tokens.css ================= */
-:root{--ac:#0f5f59;--ac2:#eef7f5;--bg:#fff;--bg2:#f6f8f8;--tx:#1a1f24;--mu:#4b5563;--bd:#d9e0e3;--side:#f8fafa;--zebra:#f7f9f9;--hdr:#eef2f2}
+:root{--ac:#0f766e;--ac2:#eef7f5;--bg:#fff;--bg2:#f6f8f8;--tx:#1a1f24;--mu:#4b5563;--bd:#d9e0e3;--side:#f8fafa;--zebra:#f7f9f9;--hdr:#eef2f2}
 [data-theme=dark]{--ac:#6fd3c6;--ac2:#12302c;--bg:#14171a;--bg2:#1c2024;--tx:#e8eaec;--mu:#b3bcc3;--bd:#2e343a;--side:#171b1e;--zebra:#191d21;--hdr:#22282d;--ex:#16241f}
 html{-webkit-text-size-adjust:100%}
 body{font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;color:var(--tx)}
